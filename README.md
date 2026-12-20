@@ -82,3 +82,9 @@ page with the platform `PdfRenderer` into an LRU bitmap cache.
 - Very large files are truncated: text after 8 MB, sheets after 3,000 rows × 120 columns.
 - PDF text search and selection aren't available, because the platform renderer doesn't expose
   text on older Android versions.
+
+## License
+
+potaReader is released under the [MIT License](LICENSE). It bundles
+[commonmark-java](https://github.com/commonmark/commonmark-java), which is under the BSD 2-Clause
+License.
