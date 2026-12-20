@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#15120E</color>
+    <color name="surface">#1E1A15</color>
+    <color name="on_surface">#ECE4D8</color>
+    <color name="muted">#A69A8B</color>
+    <color name="accent">#F0B566</color>
+    <color name="on_accent">#2A1A05</color>
+    <color name="divider">#3A3229</color>
+    <color name="pdf_gap">#0C0A08</color>
+    <color name="pill">#E6ECE4D8</color>
+</resources>

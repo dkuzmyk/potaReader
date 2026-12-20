@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/action_search" android:icon="@drawable/ic_search" android:title="@string/search" android:showAsAction="ifRoom" />
+    <item android:id="@+id/action_share" android:icon="@drawable/ic_share" android:title="@string/share" android:showAsAction="ifRoom" />
+    <item android:id="@+id/action_source" android:checkable="true" android:title="@string/show_source" android:showAsAction="never" />
+    <item android:id="@+id/action_wrap" android:checkable="true" android:title="@string/wrap_lines" android:showAsAction="never" />
+    <item android:id="@+id/action_text_size" android:title="@string/text_size" android:showAsAction="never" />
+    <item android:id="@+id/action_goto" android:title="@string/go_to_page" android:showAsAction="never" />
+    <item android:id="@+id/action_invert" android:checkable="true" android:title="@string/dark_pages" android:showAsAction="never" />
+    <item android:id="@+id/action_open_with" android:title="@string/open_with" android:showAsAction="never" />
+    <item android:id="@+id/action_info" android:title="@string/file_info" android:showAsAction="never" />
+</menu>

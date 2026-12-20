@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#FFFDF9</color>
+    <color name="surface">#FBF4EA</color>
+    <color name="on_surface">#1F1A14</color>
+    <color name="muted">#73685B</color>
+    <color name="accent">#9A5B13</color>
+    <color name="on_accent">#FFFFFF</color>
+    <color name="divider">#E4DACB</color>
+    <color name="pdf_gap">#E7E1D8</color>
+    <color name="pill">#CC1F1A14</color>
+    <color name="ic_bg">#F4E4C1</color>
+</resources>

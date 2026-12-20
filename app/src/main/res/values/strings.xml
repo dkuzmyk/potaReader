@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">potaReader</string>
+    <string name="open_file">Open file</string>
+    <string name="empty_title">Read anything</string>
+    <string name="empty_body">PDF, Word, Excel, PowerPoint, OpenDocument, Markdown, JSON, CSV, RTF, EPUB, code and plain text.\n\nTap Open file, or choose potaReader from “Open with” in any app.</string>
+    <string name="recent">Recent</string>
+    <string name="clear_recent">Clear recent files</string>
+    <string name="about">About</string>
+    <string name="about_body">potaReader is a lightweight, offline file reader. It has no internet permission, so your documents never leave your phone.</string>
+    <string name="remove_from_recent">Remove “%1$s” from recent files?</string>
+    <string name="remove">Remove</string>
+    <string name="cancel">Cancel</string>
+    <string name="ok">OK</string>
+    <string name="search">Find in document</string>
+    <string name="show_source">Show source</string>
+    <string name="wrap_lines">Wrap long lines</string>
+    <string name="text_size">Text size</string>
+    <string name="go_to_page">Go to page</string>
+    <string name="dark_pages">Dark pages</string>
+    <string name="share">Share</string>
+    <string name="open_with">Open with…</string>
+    <string name="file_info">File info</string>
+    <string name="previous">Previous match</string>
+    <string name="next">Next match</string>
+    <string name="close">Close</string>
+    <string name="back">Back</string>
+    <string name="no_file">Nothing to open.</string>
+    <string name="access_lost">potaReader no longer has permission to read this file. Open it again from the file picker.</string>
+    <string name="not_found">This file couldn\'t be found. It may have been moved or deleted.</string>
+    <string name="pdf_protected">This PDF is password-protected and can\'t be opened.</string>
+    <string name="pdf_broken">This PDF couldn\'t be opened. It may be damaged.</string>
+    <string name="no_app">No app can handle this.</string>
+    <string name="page_hint">Page (1–%1$d)</string>
+    <string name="local_link">Links to other files on the device can\'t be followed.</string>
+    <plurals name="pages">
+        <item quantity="one">%d page</item>
+        <item quantity="other">%d pages</item>
+    </plurals>
+</resources>
