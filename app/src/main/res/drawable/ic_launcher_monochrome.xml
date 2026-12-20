@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from art/icon.svg: one colour for themed icons; eyes and text lines are cut out. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-    <path
-        android:fillColor="#00000000"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeWidth="3"
-        android:strokeLineJoin="round"
-        android:pathData="M40,27 L63,27 L75,39 L75,77 Q75,81 71,81 L40,81 Q36,81 36,77 L36,31 Q36,27 40,27 Z M63,27 L63,35 Q63,39 67,39 L75,39" />
-    <path android:fillColor="#FFFFFFFF" android:pathData="M43,46 h18 a1.75,1.75 0 0 1 0,3.5 h-18 a1.75,1.75 0 0 1 0,-3.5 z M43,54 h25 a1.75,1.75 0 0 1 0,3.5 h-25 a1.75,1.75 0 0 1 0,-3.5 z M43,62 h25 a1.75,1.75 0 0 1 0,3.5 h-25 a1.75,1.75 0 0 1 0,-3.5 z M43,70 h14 a1.75,1.75 0 0 1 0,3.5 h-14 a1.75,1.75 0 0 1 0,-3.5 z" />
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+  <group android:translateX="13.04" android:translateY="13.04" android:scaleX="0.16" android:scaleY="0.16">
+    <group android:translateY="-14">
+      <group>
+        <clip-path android:pathData="M0,0 H512 V266 H406 C352,258 298,266 262,286 H250 C214,266 160,258 106,266 H0 Z" />
+        <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M256,140.68 C310.08,138.6 347.52,176.04 351.68,228.04 C354.8,263.4 343.36,284.2 349.6,313.32 C355.84,352.84 318.4,369.48 260.16,369.48 C201.92,369.48 154.08,348.68 156.16,298.76 C158.24,267.56 176.96,253 174.88,221.8 C170.72,173.96 206.08,142.76 256,140.68 Z M216.4,227 A11,14.3 0 1 0 238.4,227 A11,14.3 0 1 0 216.4,227 Z M273.6,227 A11,14.3 0 1 0 295.6,227 A11,14.3 0 1 0 273.6,227 Z" />
+      </group>
+      <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M250,300 C214,280 160,272 106,280 L106,372 C160,356 214,372 250,392 Z M262,300 C298,280 352,272 406,280 L406,372 C352,356 298,372 262,392 Z M235.09,311.82 C205.61,299.54 167.79,293.94 128.63,296.57 A5,5 0 0 0 128.63,306.57 C167.79,303.94 205.61,309.54 235.09,321.82 A5,5 0 0 0 235.09,311.82 Z M235.09,333.82 C205.61,321.54 167.79,315.94 128.63,318.57 A5,5 0 0 0 128.63,328.57 C167.79,325.94 205.61,331.54 235.09,343.82 A5,5 0 0 0 235.09,333.82 Z M193.56,343.91 C173.25,340.27 151.16,339.06 128.63,340.57 A5,5 0 0 0 128.63,350.57 C151.16,349.06 173.25,350.27 193.56,353.91 A5,5 0 0 0 193.56,343.91 Z M276.91,311.82 C306.39,299.54 344.21,293.94 383.37,296.57 A5,5 0 0 1 383.37,306.57 C344.21,303.94 306.39,309.54 276.91,321.82 A5,5 0 0 1 276.91,311.82 Z M276.91,333.82 C306.39,321.54 344.21,315.94 383.37,318.57 A5,5 0 0 1 383.37,328.57 C344.21,325.94 306.39,331.54 276.91,343.82 A5,5 0 0 1 276.91,333.82 Z M276.91,355.82 C293.87,348.76 313.59,343.90 334.74,341.56 A5,5 0 0 1 334.74,351.56 C313.59,353.90 293.87,358.76 276.91,365.82 A5,5 0 0 1 276.91,355.82 Z" />
+    </group>
+  </group>
 </vector>

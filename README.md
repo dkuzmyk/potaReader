@@ -1,3 +1,5 @@
+<img src="art/icon-512.png" alt="potaReader icon: a potato reading an open book" width="96" align="right">
+
 # potaReader
 
 A lightweight, offline Android reader for almost any human-readable file: PDF, Word, Excel,
@@ -9,7 +11,9 @@ PowerPoint, OpenDocument, Markdown, JSON, CSV, RTF, EPUB, source code and plain 
 - **Private.** The app has **no internet permission**, and documents never leave the phone.
   Rendered pages run with JavaScript disabled, and every external request is blocked.
 - **Opens from anywhere.** Use the in-app file picker (Storage Access Framework, no storage
-  permission needed), or choose potaReader from "Open with" or "Share" in any app.
+  permission needed), or choose potaReader from "Open with" or "Share" in any app. Tap a file
+  in a file manager, pick potaReader and choose **Always**, and files of that type open in
+  potaReader straight away from then on.
 
 ## Supported formats
 
@@ -73,6 +77,10 @@ app/src/main/kotlin/app/potareader/
 Non-PDF documents are converted to HTML on a background thread. The page is written to the cache
 and served to a locked-down `WebView` through `shouldInterceptRequest`. PDFs are drawn page by
 page with the platform `PdfRenderer` into an LRU bitmap cache.
+
+The launcher icon comes from `art/gen_icon.py`, which writes `art/icon.svg` and the adaptive icon's
+foreground and monochrome vectors from the same shapes. Run `python3 art/gen_icon.py` after
+changing it.
 
 ## Limitations
 

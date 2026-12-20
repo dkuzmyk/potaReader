@@ -175,8 +175,25 @@ class ViewerActivity : Activity() {
     private fun remember(kind: Kind) {
         val u = uri ?: return
         val inf = info ?: return
-        if (u.scheme != "content") return
+        if (u.scheme != "content" || !canReopenLater(u)) return
         RecentFiles(this).add(RecentFiles.Entry(u.toString(), inf.name, kind.name, inf.size, System.currentTimeMillis()))
+    }
+
+    /**
+     * Files opened from another app ("Open with") usually come with a one-time grant that ends
+     * with this screen. Only list a file in recents if we hold, or can take, lasting access to it;
+     * otherwise tapping it later would just fail.
+     */
+    private fun canReopenLater(u: Uri): Boolean {
+        val cr = contentResolver
+        if (cr.persistedUriPermissions.any { it.uri == u && it.isReadPermission }) return true
+        if (intent.flags and Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION == 0) return false
+        return try {
+            cr.takePersistableUriPermission(u, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            true
+        } catch (_: SecurityException) {
+            false
+        }
     }
 
     private fun renderDocument(file: File, det: Detected) {

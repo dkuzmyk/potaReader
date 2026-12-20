@@ -28,13 +28,22 @@
             android:exported="true"
             android:label="@string/app_name"
             android:windowSoftInputMode="adjustResize">
-            <!-- "Open with" from file managers, mail apps, downloads… -->
+            <!-- "Open with" from file managers, mail apps, downloads… Any file type is offered to
+                 potaReader; picking "Always" in the chooser makes it the default for that type. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:scheme="content" />
                 <data android:scheme="file" />
                 <data android:mimeType="*/*" />
+            </intent-filter>
+            <!-- Some apps send a file link with no MIME type at all; a filter with a type never
+                 matches those, so accept untyped content/file links too. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
             </intent-filter>
             <!-- "Share to potaReader" -->
             <intent-filter>
