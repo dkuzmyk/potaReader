@@ -14,6 +14,9 @@ class Cell(val text: String, val numeric: Boolean = false) {
 object Grid {
     private val NUMERIC = Regex("^[-+(]?[\$€£¥]?\\s?[\\d.,]*\\d[\\d.,]*\\s?%?\\)?$")
 
+    /** Short single-token cells (dates, ids) never wrap; wrapping "2026-04-02" at the hyphen reads badly. */
+    private const val NOWRAP_MAX = 24
+
     fun looksNumeric(s: String): Boolean = s.length < 40 && NUMERIC.matches(s.trim())
 
     /**
@@ -59,6 +62,7 @@ object Grid {
                 sb.append("<td")
                 if (cell != null) {
                     if (cell.numeric) sb.append(" class=\"num\"")
+                    else if (cell.text.length in 1..NOWRAP_MAX && cell.text.none { it.isWhitespace() }) sb.append(" class=\"nw\"")
                     if (cell.colSpan > 1) sb.append(" colspan=\"").append(cell.colSpan).append('"')
                     if (cell.rowSpan > 1) sb.append(" rowspan=\"").append(cell.rowSpan).append('"')
                 }

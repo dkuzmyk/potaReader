@@ -290,7 +290,7 @@ class DocxFormat(zipFile: ZipFile) {
         }
         sb.append("<img src=\"").append(uri).append('"')
         if (widthPx != null && widthPx > 0) sb.append(" style=\"width:").append(widthPx).append("px\"")
-        if (!alt.isNullOrBlank()) sb.append(" alt=\"").append(esc(alt)).append('"')
+        sb.append(" alt=\"").append(esc(alt?.takeIf { it.isNotBlank() } ?: "Image")).append('"')
         sb.append('>')
     }
 

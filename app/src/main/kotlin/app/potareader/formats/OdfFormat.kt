@@ -144,7 +144,7 @@ class OdfFormat(zipFile: ZipFile) {
         el.child("image")?.let { img ->
             val href = img.attr("href")
             val uri = href?.let { if (it.startsWith("http")) null else z.imageDataUri(ZipDoc.resolve("", it)) }
-            if (uri != null) inlineOut.append("<img src=\"").append(uri).append("\">")
+            if (uri != null) inlineOut.append("<img src=\"").append(uri).append("\" alt=\"Image\">")
             else inlineOut.append("<span class=\"ph\">Image</span>")
             return
         }

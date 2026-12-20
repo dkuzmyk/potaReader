@@ -292,7 +292,7 @@ class RtfFormat(private val src: String) {
         if (hex.length < 16 || hex.length > 40_000_000) return
         val data = ByteArray(hex.length / 2)
         for (k in data.indices) data[k] = ((Character.digit(hex[2 * k], 16) shl 4) or Character.digit(hex[2 * k + 1], 16)).toByte()
-        target().append("<img src=\"data:").append(type).append(";base64,").append(Base64.getEncoder().encodeToString(data)).append("\">")
+        target().append("<img src=\"data:").append(type).append(";base64,").append(Base64.getEncoder().encodeToString(data)).append("\" alt=\"Image\">")
         pict.setLength(0)
     }
 }

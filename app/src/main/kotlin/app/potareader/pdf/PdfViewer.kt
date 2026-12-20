@@ -16,7 +16,6 @@ import android.util.TypedValue
 import android.view.GestureDetector
 import android.view.Gravity
 import android.view.MotionEvent
-import android.view.ScaleGestureDetector
 import android.view.View
 import android.view.ViewGroup
 import android.widget.AbsListView
@@ -263,41 +262,45 @@ class PdfViewer private constructor(
 
     // ---- zoom ------------------------------------------------------------------------------------
 
+    // Pinch is tracked directly as (current finger span / span at second touch-down). This is
+    // robust to fast or coarse gestures where ScaleGestureDetector's slop/min-span thresholds
+    // and incremental scale factors would leave the scale at ~1.
     private var pinching = false
     private var swallow = false
     private var pinchStart = 1f
-    private var pinchScale = 1f
+    private var pinchTarget = 1f
+    private var startSpan = 1f
     private var focusX = 0f
     private var focusY = 0f
 
-    private val scaleDetector = ScaleGestureDetector(context, object : ScaleGestureDetector.SimpleOnScaleGestureListener() {
-        override fun onScaleBegin(d: ScaleGestureDetector): Boolean {
-            pinching = true
-            pinchStart = zoom
-            pinchScale = 1f
-            focusX = d.focusX
-            focusY = d.focusY
-            hScroll.pivotX = focusX
-            hScroll.pivotY = focusY
-            return true
-        }
+    private fun span(ev: MotionEvent): Float =
+        Math.hypot((ev.getX(0) - ev.getX(1)).toDouble(), (ev.getY(0) - ev.getY(1)).toDouble()).toFloat()
 
-        override fun onScale(d: ScaleGestureDetector): Boolean {
-            pinchScale *= d.scaleFactor
-            val target = (pinchStart * pinchScale).coerceIn(MIN_ZOOM, MAX_ZOOM)
-            val s = target / pinchStart
-            hScroll.scaleX = s
-            hScroll.scaleY = s
-            return true
-        }
+    private fun beginPinch(ev: MotionEvent) {
+        pinching = true
+        pinchStart = zoom
+        pinchTarget = zoom
+        startSpan = span(ev).coerceAtLeast(1f)
+        focusX = (ev.getX(0) + ev.getX(1)) / 2f
+        focusY = (ev.getY(0) + ev.getY(1)) / 2f
+        hScroll.pivotX = focusX - hScroll.left
+        hScroll.pivotY = focusY - hScroll.top
+    }
 
-        override fun onScaleEnd(d: ScaleGestureDetector) {
-            hScroll.scaleX = 1f
-            hScroll.scaleY = 1f
-            pinching = false
-            setZoom((pinchStart * pinchScale).coerceIn(MIN_ZOOM, MAX_ZOOM), focusX, focusY)
-        }
-    })
+    private fun updatePinch(ev: MotionEvent) {
+        if (ev.pointerCount < 2) return
+        pinchTarget = (pinchStart * span(ev) / startSpan).coerceIn(MIN_ZOOM, MAX_ZOOM)
+        val s = pinchTarget / pinchStart
+        hScroll.scaleX = s
+        hScroll.scaleY = s
+    }
+
+    private fun endPinch(commit: Boolean) {
+        hScroll.scaleX = 1f
+        hScroll.scaleY = 1f
+        pinching = false
+        if (commit) setZoom(pinchTarget, focusX, focusY)
+    }
 
     private val tapDetector = GestureDetector(context, object : GestureDetector.SimpleOnGestureListener() {
         override fun onDoubleTap(e: MotionEvent): Boolean {
@@ -330,9 +333,18 @@ class PdfViewer private constructor(
     }
 
     override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
-        scaleDetector.onTouchEvent(ev)
-        tapDetector.onTouchEvent(ev)
         val action = ev.actionMasked
+        when (action) {
+            MotionEvent.ACTION_POINTER_DOWN -> if (!pinching && ev.pointerCount == 2) beginPinch(ev)
+            MotionEvent.ACTION_MOVE -> if (pinching) updatePinch(ev)
+            MotionEvent.ACTION_POINTER_UP -> if (pinching) {
+                // Only the first two pointers define the pinch; the lifting pointer is still in ev.
+                if (ev.actionIndex <= 1) { updatePinch(ev); endPinch(commit = true) }
+            }
+            MotionEvent.ACTION_UP -> if (pinching) endPinch(commit = true)
+            MotionEvent.ACTION_CANCEL -> if (pinching) endPinch(commit = false)
+        }
+        tapDetector.onTouchEvent(ev)
         if (pinching || ev.pointerCount > 1) {
             if (!swallow) {
                 swallow = true

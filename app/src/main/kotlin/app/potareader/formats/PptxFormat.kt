@@ -81,7 +81,7 @@ class PptxFormat(zipFile: ZipFile) {
                     val rel = id?.let { rels[it] }
                     val uri = if (rel != null && !rel.external) z.imageDataUri(rel.target) else null
                     val alt = el.find("cNvPr")?.attr("descr")
-                    if (uri != null) body.append("<p><img src=\"").append(uri).append("\" alt=\"").append(esc(alt.orEmpty())).append("\"></p>")
+                    if (uri != null) body.append("<p><img src=\"").append(uri).append("\" alt=\"").append(esc(alt?.takeIf { it.isNotBlank() } ?: "Image")).append("\"></p>")
                     else body.append("<p><span class=\"ph\">").append(esc(alt?.ifBlank { null } ?: "Image")).append("</span></p>")
                 }
                 "graphicFrame" -> {

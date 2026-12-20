@@ -46,7 +46,14 @@ class RenderTest {
         assertTrue(html.contains("<h1>Title</h1>"))
         assertTrue(html.contains("<table>"))
         assertTrue(html.contains("type=\"checkbox\""))
+        assertTrue(html.contains("<li class=\"task\">"))
         assertTrue(html.contains("<del>gone</del>"))
+    }
+
+    @Test fun markdownTableAlignment() {
+        val (_, html) = render(file("t.md", "| a | b |\n|---|--:|\n| x | 1 |\n"))
+        assertTrue(html.contains("<td align=\"right\">1</td>"))
+        assertTrue(html.contains("td[align=right],th[align=right]{text-align:right}"))
     }
 
     @Test fun markdownSourceView() {
@@ -78,6 +85,7 @@ class RenderTest {
         assertEquals(Kind.CSV, kind)
         assertTrue(html.contains("<table class=\"grid\">"))
         assertTrue(html.contains("<td class=\"num\">3</td>"))
+        assertTrue(html.contains("<td class=\"nw\">spud</td>"))
     }
 
     @Test fun codeHighlighting() {

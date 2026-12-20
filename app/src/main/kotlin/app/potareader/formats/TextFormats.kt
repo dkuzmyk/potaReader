@@ -33,6 +33,7 @@ object CodeView {
 object MarkdownFormat {
     private val extensions = listOf(TablesExtension.create(), StrikethroughExtension.create(), TaskListItemsExtension.create())
     private val parser by lazy { Parser.builder().extensions(extensions).build() }
+    private val TASK_LI = Regex("<li>(\\s*(?:<p>)?\\s*<input type=\"checkbox\")")
     private val renderer by lazy { HtmlRenderer.builder().extensions(extensions).sanitizeUrls(true).build() }
 
     fun render(text: String): String {
@@ -49,7 +50,8 @@ object MarkdownFormat {
                 src = src.substring(end.range.last + 1)
             }
         }
-        sb.append(renderer.render(parser.parse(src)))
+        // Task-list items: mark the <li> so CSS can drop the bullet (commonmark adds no class).
+        sb.append(TASK_LI.replace(renderer.render(parser.parse(src)), "<li class=\"task\">$1"))
         sb.append("</article>")
         return sb.toString()
     }

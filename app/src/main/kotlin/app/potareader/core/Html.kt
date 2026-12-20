@@ -77,8 +77,8 @@ table{border-collapse:collapse;margin:1em 0}
 th,td{border:1px solid var(--border);padding:6px 10px;vertical-align:top;text-align:left}
 th{background:var(--th);font-weight:600}
 td>p:first-child,th>p:first-child{margin-top:0}td>p:last-child,th>p:last-child{margin-bottom:0}
-ul.contains-task-list{list-style:none;padding-left:1.2em}
-.task-list-item input{margin-right:.5em}
+li.task{list-style:none}li.task input{margin:0 .45em 0 -1.3em}
+td[align=right],th[align=right]{text-align:right}td[align=center],th[align=center]{text-align:center}
 details{margin:1em 0}summary{cursor:pointer;color:var(--muted)}
 .note{background:var(--soft);border-left:3px solid var(--accent);padding:8px 12px;margin:0 0 14px;color:var(--muted);font-size:14px;border-radius:4px}
 .error{max-width:40em;margin:10vh auto;text-align:center;color:var(--muted)}
@@ -105,6 +105,7 @@ table.grid{border-collapse:separate;border-spacing:0;font-size:14px;margin:0 0 2
 .grid .rn{position:sticky;left:0;background:var(--th);color:var(--muted);text-align:right;font-weight:500;z-index:1;font-variant-numeric:tabular-nums;min-width:0}
 .grid thead .rn{z-index:3}
 .grid td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.grid td.nw{white-space:nowrap}
 .grid tbody tr:nth-child(even) td{background:var(--soft)}
 html:not(.wrap) .grid td{white-space:pre;max-width:none}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
